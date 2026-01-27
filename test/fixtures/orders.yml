@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+created_order:
+  status: created
+  payment_status: not_paid_yet
+  total_amount: 50.00
+
+pending_order:
+  status: pending
+  payment_status: not_paid_yet
+  total_amount: 75.00
