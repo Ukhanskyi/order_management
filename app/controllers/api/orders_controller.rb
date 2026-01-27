@@ -4,7 +4,8 @@ module Api
 
     def cancel
       reason = cancel_params[:reason]
-      @order.cancel!(reason)
+      cancelled_by = cancel_params[:cancelled_by]
+      @order.cancel!(reason, cancelled_by)
 
       render_cancel_success
     rescue AASM::InvalidTransition
@@ -22,7 +23,7 @@ module Api
     end
 
     def cancel_params
-      params.permit(:reason)
+      params.permit(:reason, :cancelled_by)
     end
 
     def render_cancel_success
@@ -31,6 +32,7 @@ module Api
         status: @order.status,
         cancelled_at: @order.cancelled_at,
         cancellation_reason: @order.cancellation_reason,
+        cancelled_by: @order.cancelled_by,
         message: "Order cancelled successfully"
       }, status: :ok
     end

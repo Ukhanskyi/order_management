@@ -10,13 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_27_121248) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_27_131824) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "orders", force: :cascade do |t|
     t.string "cancellation_reason"
     t.datetime "cancelled_at"
+    t.string "cancelled_by"
     t.datetime "created_at", null: false
     t.string "payment_status", default: "not_paid_yet", null: false
     t.string "status", default: "created", null: false

@@ -62,5 +62,17 @@ module Api
       assert_equal "Order not found", json_response["message"]
       assert_includes json_response["errors"].first, "does not exist"
     end
+
+    test "successfully cancel an order with cancelled_by field" do
+      order = orders(:created_order)
+      post cancel_api_order_url(order),
+        params: { reason: "Customer request", cancelled_by: "admin@example.com" },
+        as: :json
+
+      assert_response :success
+
+      json_response = JSON.parse(response.body)
+      assert_equal "admin@example.com", json_response["cancelled_by"]
+    end
   end
 end
